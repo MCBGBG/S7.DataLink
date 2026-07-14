@@ -37,7 +37,7 @@ public class DataJobBuilder
     /// <returns></returns>
     public DataJobBuilder WithInterval(int interval)
     {
-        // if (interval <= MinCycle) interval = MinCycle;
+        if (interval < DataBaseConst.MinCycle) interval = DataBaseConst.MinCycle;
         _context.Interval = TimeSpan.FromMilliseconds(interval);
         return this;
     }

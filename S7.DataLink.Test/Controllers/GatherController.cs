@@ -5,6 +5,9 @@ using S7.DataLink.Test.PollingJobs;
 
 namespace S7.DataLink.Test.Controllers;
 
+/// <summary>
+/// 保留的基础 PLC 调度器联调接口。
+/// </summary>
 [ApiController]
 [Route("[controller]")]
 public class GatherController : ControllerBase
@@ -17,9 +20,9 @@ public class GatherController : ControllerBase
     }
 
     /// <summary>
-    /// 开始测试
+    /// 创建 <c>Scheduler1</c> 并添加一个每 200 毫秒读取 DB1.0 REAL 的任务。
     /// </summary>
-    /// <returns></returns>
+    /// <returns>调度器和默认读取任务创建结果。</returns>
     [HttpGet("start-test")]
     public IActionResult StartTest()
     {
@@ -39,9 +42,9 @@ public class GatherController : ControllerBase
     }
 
     /// <summary>
-    /// 添加新调度任务
+    /// 向 <c>Scheduler1</c> 添加一个名称随机、每 500 毫秒执行的读取任务。
     /// </summary>
-    /// <returns></returns>
+    /// <returns>任务添加结果；调度器不存在时返回成功空响应。</returns>
     [HttpGet("add-job")]
     public IActionResult AddJob()
     {
@@ -61,9 +64,10 @@ public class GatherController : ControllerBase
     }
 
     /// <summary>
-    /// 移除Job
+    /// 从 <c>Scheduler1</c> 移除指定任务。
     /// </summary>
-    /// <returns></returns>
+    /// <param name="jobName">要移除的任务名称。</param>
+    /// <returns>任务移除结果。</returns>
     [HttpGet("remove-job")]
     public IActionResult RemoveJob(string jobName)
     {
@@ -75,8 +79,9 @@ public class GatherController : ControllerBase
     }
 
     /// <summary>
-    /// 写点
+    /// 向 <c>Scheduler1</c> 排队写入一个随机浮点值到 DB1.0。
     /// </summary>
+    /// <returns>写入请求入队结果。</returns>
     [HttpGet("write-point")]
     public IActionResult WritePoint()
     {
@@ -90,8 +95,10 @@ public class GatherController : ControllerBase
     }
 
     /// <summary>
-    /// Job是否存在
+    /// 查询 <c>Scheduler1</c> 中是否存在指定任务。
     /// </summary>
+    /// <param name="jobName">要查询的任务名称。</param>
+    /// <returns>任务是否存在。</returns>
     [HttpGet("has-job")]
     public IActionResult HasJob(string jobName)
     {
@@ -100,6 +107,11 @@ public class GatherController : ControllerBase
         return Ok(scheduler.HasScheduleJob(jobName));
     }
 
+    /// <summary>
+    /// 为指定任务添加或更新名为 <c>field2</c> 的参数值。
+    /// </summary>
+    /// <param name="jobName">要更新的任务名称。</param>
+    /// <returns>任务参数更新结果。</returns>
     [HttpGet("add-job-data")]
     public IActionResult AddJobData(string jobName)
     {
@@ -111,6 +123,10 @@ public class GatherController : ControllerBase
         return Ok();
     }
 
+    /// <summary>
+    /// 停止并释放 <c>Scheduler1</c>。
+    /// </summary>
+    /// <returns>调度器停止结果。</returns>
     [HttpGet("stop")]
     public async Task<IActionResult> Stop()
     {

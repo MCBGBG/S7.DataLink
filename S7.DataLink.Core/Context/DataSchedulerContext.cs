@@ -32,6 +32,27 @@ internal class DataSchedulerContext
     private readonly SemaphoreSlim _semaphore = new(1, 1);
 
     /// <summary>
+    /// 当前调度器中的触发器数量。
+    /// <para>仅用于测试工程验证相同周期任务是否共享触发器。</para>
+    /// </summary>
+    internal int TriggerCount
+    {
+        get
+        {
+            _semaphore.Wait();
+
+            try
+            {
+                return _triggers.Count;
+            }
+            finally
+            {
+                _semaphore.Release();
+            }
+        }
+    }
+
+    /// <summary>
     /// 是否存在调度任务
     /// </summary>
     /// <param name="jobName">调度任务名称</param>

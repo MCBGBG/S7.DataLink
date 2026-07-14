@@ -13,6 +13,11 @@ internal partial class DataSchedulerClient
 {
     public string Name => _context.Config.Name;
 
+    /// <summary>
+    /// 当前触发器数量，仅向测试程序集公开。
+    /// </summary>
+    internal int TriggerCount => _context.TriggerCount;
+
     /// <inheritdoc />
     public void Start()
     {
