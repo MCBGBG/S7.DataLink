@@ -1,0 +1,23 @@
+# .NET
+bin/
+obj/
+.vs/
+*.user
+*.suo
+
+# JetBrains
+.idea/
+
+# Node
+node_modules/
+dist/
+
+# Environment
+.env
+.env.*
+appsettings.Production.json
+
+# Logs
+logs/
+Logs/
+*.log

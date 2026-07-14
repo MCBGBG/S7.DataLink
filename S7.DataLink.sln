@@ -1,0 +1,28 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "S7.DataLink.Core", "S7.DataLink.Core\S7.DataLink.Core.csproj", "{2984620A-7C03-47FA-BE65-CB70C83FE8C6}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "S7.DataLink.Test", "S7.DataLink.Test\S7.DataLink.Test.csproj", "{4A92F54F-7A9B-40F6-A6D0-03241E14FF27}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "S7.DataLink.Plugin", "S7.DataLink.Plugin\S7.DataLink.Plugin.csproj", "{510A8AC9-09D0-4F47-97D8-A260993A94F2}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{2984620A-7C03-47FA-BE65-CB70C83FE8C6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2984620A-7C03-47FA-BE65-CB70C83FE8C6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2984620A-7C03-47FA-BE65-CB70C83FE8C6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2984620A-7C03-47FA-BE65-CB70C83FE8C6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4A92F54F-7A9B-40F6-A6D0-03241E14FF27}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4A92F54F-7A9B-40F6-A6D0-03241E14FF27}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4A92F54F-7A9B-40F6-A6D0-03241E14FF27}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4A92F54F-7A9B-40F6-A6D0-03241E14FF27}.Release|Any CPU.Build.0 = Release|Any CPU
+		{510A8AC9-09D0-4F47-97D8-A260993A94F2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{510A8AC9-09D0-4F47-97D8-A260993A94F2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{510A8AC9-09D0-4F47-97D8-A260993A94F2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{510A8AC9-09D0-4F47-97D8-A260993A94F2}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
